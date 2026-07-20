@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>¡Te invito a mi cumple! 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Archivo+Black&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage">
+  <main class="card" id="card">
+
+    <!-- ============ PANTALLA 1: INVITACIÓN ============ -->
+    <section class="screen screen--active" id="screen-invite" aria-labelledby="invite-heading">
+
+      <p class="eyebrow">Te invito a festejar mi</p>
+
+      <h1 class="collage-title" aria-label="Cumple">
+        <span class="letter letter--1" style="--rot:-6deg">C</span><span class="letter letter--2" style="--rot:4deg">u</span><span class="letter letter--3" style="--rot:-3deg">m</span><span class="letter letter--4" style="--rot:5deg">p</span><span class="letter letter--5" style="--rot:-4deg">l</span><span class="letter letter--6" style="--rot:6deg">e</span>
+      </h1>
+
+      <div class="balloon-wrap" aria-hidden="true">
+        <img src="assets/foto-cumple3.jpeg" alt="" class="collage-photo">
+      </div>
+
+      <h2 id="invite-heading" class="visually-hidden">Invitación de cumpleaños número 23</h2>
+
+      <div class="details-strip">
+        <div class="detail-block">
+          <span class="detail-day">Viernes</span>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <div class="detail-block">
+          <span class="detail-date">31</span>
+          <span class="detail-month">JUL</span>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <div class="detail-block">
+          <span class="detail-time">20:30h</span>
+        </div>
+      </div>
+
+      <p class="venue">Club House Vistas / Puertos</p>
+
+      <button type="button" class="btn btn--primary" id="btn-next">
+        Siguiente
+      </button>
+    </section>
+
+    <!-- ============ PANTALLA 2: CONFIRMACIÓN ============ -->
+    <section class="screen" id="screen-rsvp" aria-labelledby="rsvp-heading">
+
+      <h2 id="rsvp-heading" class="screen-title">¿Confirmás asistencia?</h2>
+      <p class="screen-subtitle">Completá tus datos para avisarme si venís 💌</p>
+
+      <form id="rsvp-form" novalidate>
+        <div class="field">
+          <label for="input-nombre">Nombre y apellido</label>
+          <input
+            type="text"
+            id="input-nombre"
+            name="nombre"
+            autocomplete="name"
+            placeholder="Ej: Ana Pérez"
+            aria-describedby="error-nombre"
+            aria-invalid="false"
+          >
+          <p class="error-msg" id="error-nombre" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="input-dni">DNI</label>
+          <input
+            type="text"
+            id="input-dni"
+            name="dni"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Ej: 30123456"
+            aria-describedby="error-dni"
+            aria-invalid="false"
+          >
+          <p class="error-msg" id="error-dni" aria-live="polite"></p>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn btn--primary" id="btn-confirm">
+            Sí, confirmo
+          </button>
+          <button type="button" class="btn btn--ghost" id="btn-decline">
+            No puedo asistir
+          </button>
+        </div>
+
+        <p class="loading-status" id="loading-status" aria-live="assertive"></p>
+      </form>
+
+      <div class="decline-note" id="decline-note" aria-live="polite" hidden>
+        <p>Gracias por avisar 💗</p>
+      </div>
+
+      <button type="button" class="btn btn--link" id="btn-back-to-invite">
+        ← Volver a la invitación
+      </button>
+    </section>
+
+    <!-- ============ PANTALLA 3: PLAYLIST ============ -->
+    <section class="screen" id="screen-playlist" aria-labelledby="playlist-heading">
+
+      <div class="confetti-row" aria-hidden="true">🎉 🎈 💗</div>
+
+      <h2 id="playlist-heading" class="screen-title">¡Gracias por confirmar!</h2>
+      <p class="screen-subtitle-strong">Agregá una canción a la playlist</p>
+      <p class="screen-text">Elegí una canción que no pueda faltar en la fiesta.</p>
+
+      <button type="button" class="btn btn--primary" id="btn-spotify">
+        🎵 Abrir playlist en Spotify
+      </button>
+
+      <button type="button" class="btn btn--ghost" id="btn-restart">
+        Volver al inicio
+      </button>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
